@@ -12,7 +12,7 @@ images/**
 .yarnrc
 jsconfig.json
 **/*.map
-**/.eslintrc.json
+eslint.config.js
 **/.vscode-test.*
 pnpm-lock.yaml
 pnpm-workspace.yaml
