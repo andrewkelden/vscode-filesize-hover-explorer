@@ -4,9 +4,7 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: marketplace-release
@@ -15,44 +13,40 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
     steps:
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071
         id: release
-      - if: ${{ steps.release.outputs.release_created }}
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
-      - if: ${{ steps.release.outputs.release_created }}
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
-      - if: ${{ steps.release.outputs.release_created }}
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+
+  publish:
+    needs: release
+    if: ${{ needs.release.outputs.release_created }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets vsce request the GitHub OIDC token that the Marketplace
+      # trusted publishing policy for this workflow file accepts.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - name: Verify dependency policy
-        if: ${{ steps.release.outputs.release_created }}
         run: |
           pnpm install --lockfile-only --resolution-only
           git diff --exit-code -- package.json pnpm-lock.yaml
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm install --frozen-lockfile
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm audit --audit-level=high
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm run format:check
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm run lint
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm run typecheck
-      - if: ${{ steps.release.outputs.release_created }}
-        run: pnpm test
-      - name: Verify Marketplace token
-        if: ${{ steps.release.outputs.release_created }}
-        run: pnpm exec vsce verify-pat cyberBabushkin --pat "$VSCE_PAT"
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level=high
+      - run: pnpm run format:check
+      - run: pnpm run lint
+      - run: pnpm run typecheck
+      - run: pnpm test
       - name: Publish to VS Code Marketplace
-        if: ${{ steps.release.outputs.release_created }}
-        run: pnpm exec vsce publish --no-dependencies --pat "$VSCE_PAT"
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: pnpm exec vsce publish --no-dependencies --oidc
