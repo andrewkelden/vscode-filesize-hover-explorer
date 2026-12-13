@@ -28,3 +28,5 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run typecheck
       - run: pnpm test
+      - name: Verify the extension packages
+        run: pnpm exec vsce package --no-dependencies --out "$RUNNER_TEMP/extension.vsix"
