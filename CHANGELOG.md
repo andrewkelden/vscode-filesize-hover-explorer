@@ -1,5 +1,22 @@
 # Change Log
 
+## [1.0.4](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.0.3...v1.0.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* restore the release pipeline (audit failures and packaging) ([#17](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/17)) ([ad4a14c](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/ad4a14cb7841cad350d008dc35eb96b8fcef0af4))
+
+
+### Dependencies
+
+* bump @types/vscode in the routine-npm group ([#11](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/11)) ([b1299b8](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/b1299b8a6ccf9d68a493145b23953fea55b4c4d9))
+
+
+### Continuous Integration
+
+* publish to the Marketplace with trusted publishing ([#19](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/19)) ([4d93e11](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/4d93e111bee8ec57b2052cb376757c169db27bc8))
+
 ## [1.0.3](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.0.2...v1.0.3) (2026-08-19)
 
 
