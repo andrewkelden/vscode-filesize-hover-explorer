@@ -24,9 +24,6 @@ updates:
         patterns:
           - '*'
     ignore:
-      - dependency-name: '*'
-        update-types:
-          - version-update:semver-major
       # Must match engines.vscode in package.json, or vsce refuses to package.
       - dependency-name: '@types/vscode'
   - package-ecosystem: github-actions
@@ -49,7 +46,3 @@ updates:
         applies-to: security-updates
         patterns:
           - '*'
-    ignore:
-      - dependency-name: '*'
-        update-types:
-          - version-update:semver-major
