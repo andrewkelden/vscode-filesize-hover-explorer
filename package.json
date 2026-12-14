@@ -35,12 +35,12 @@
 	},
 	"packageManager": "pnpm@11.22.0",
 	"devDependencies": {
-		"@types/node": "20.x",
+		"@types/node": "26.x",
 		"@types/vscode": "1.76.0",
 		"@vscode/vsce": "4.1.1",
 		"eslint": "10.16.0",
 		"globals": "17.15.0",
 		"prettier": "3.10.2",
-		"typescript": "^5.9.3"
+		"typescript": "^7.0.2"
 	}
 }
