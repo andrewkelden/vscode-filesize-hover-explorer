@@ -40,7 +40,7 @@ class FileSizeDecorationProvider {
 		let stat;
 		try {
 			stat = await vscode.workspace.fs.stat(uri);
-		} catch (error) {
+		} catch {
 			// A resource can disappear or its filesystem can become unavailable.
 			return;
 		}
@@ -52,10 +52,7 @@ class FileSizeDecorationProvider {
 			return;
 		}
 
-		return new vscode.FileDecoration(
-			undefined,
-			`Size: ${formatFileSize(stat.size)}`,
-		);
+		return new vscode.FileDecoration(undefined, formatFileSize(stat.size));
 	}
 
 	dispose() {

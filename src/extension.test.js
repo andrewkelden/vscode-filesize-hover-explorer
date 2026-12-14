@@ -167,7 +167,7 @@ test('reads a file size once and handles symlink types and missing resources', a
 		extension.provider.provideFileDecoration(fileUri(filePath), token);
 
 	const first = await getDecoration('/workspace/src/file-link');
-	assert.equal(first.tooltip, 'Size: 64 B');
+	assert.equal(first.tooltip, '64 B');
 	assert.equal(first.badge, undefined);
 	assert.equal(await getDecoration('/workspace/src/folder-link'), undefined);
 	assert.equal(await getDecoration('/workspace/src/missing'), undefined);
