@@ -1,5 +1,18 @@
 # Change Log
 
+## [1.1.0](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.0.4...v1.1.0) (2026-12-14)
+
+
+### Features
+
+* scope Explorer refreshes and show exact byte counts ([#16](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/16)) ([2a11b12](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/2a11b125606c9d41fe4d5ddcdf6cc0d123b6f4b4))
+
+
+### Dependencies
+
+* bump prettier ([#18](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/18)) ([a20909f](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/a20909fe26aeda7d7a0fbec06c8097c551a77648))
+* bump the routine-actions group with 4 updates ([#22](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/22)) ([4240d33](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/4240d33cff6ba9faee929bb147450de392d2a088))
+
 ## [1.0.4](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.0.3...v1.0.4) (2026-12-13)
 
 
