@@ -4,9 +4,10 @@ See file sizes instantly by hovering over files in VS Code's Explorer. No more r
 
 ## Features
 
-- Displays human-readable file sizes (B, KB, MB, GB) directly in the VS Code's File Explorer
+- Shows file sizes in Explorer tooltips. Sizes under 1 KiB are shown in bytes. Larger files show a binary unit (KiB, MiB, GiB, and so on) alongside the byte count.
+- Refreshes sizes on workspace file changes in directories the extension has been asked to decorate.
 - Works automatically - no configuration needed
-- Super lightweight — no dependencies, just 50 lines of code
+- Lightweight, with no runtime dependencies
 
 ![Filesize Hover Explorer in Action](./images/showcase.gif)
 
