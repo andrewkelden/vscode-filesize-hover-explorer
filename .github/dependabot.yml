@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     cooldown:
       default-days: 5
       semver-major-days: 30
@@ -26,10 +26,14 @@ updates:
     ignore:
       # Must match engines.vscode in package.json, or vsce refuses to package.
       - dependency-name: '@types/vscode'
+      # Majors of dev tooling need a manual migration and do not change the package.
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: daily
+      interval: weekly
     cooldown:
       default-days: 5
     open-pull-requests-limit: 1
