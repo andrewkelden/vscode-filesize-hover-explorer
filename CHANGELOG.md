@@ -1,5 +1,13 @@
 # Change Log
 
+## [1.1.1](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+
+### Dependencies
+
+* bump googleapis/release-please-action ([#25](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/25)) ([6edc992](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/6edc99236a4be285b0406761a8346238b611b6f4))
+* bump the routine-npm group with 2 updates ([#26](https://github.com/andrewkelden/vscode-filesize-hover-explorer/issues/26)) ([c7eac9b](https://github.com/andrewkelden/vscode-filesize-hover-explorer/commit/c7eac9bf020ead24ad61506d30b32ce230f0822b))
+
 ## [1.1.0](https://github.com/andrewkelden/vscode-filesize-hover-explorer/compare/v1.0.4...v1.1.0) (2026-12-14)
 
 
